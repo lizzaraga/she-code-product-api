@@ -18,7 +18,6 @@ async function bootstrap() {
   SwaggerModule.setup('swagger-ui', app, document);
 
   await app.listen(process.env.PORT ?? 3000);
-
 }
 
 bootstrap();

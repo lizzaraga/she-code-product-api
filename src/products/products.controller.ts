@@ -1,28 +1,67 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { ProductModel } from './models/product.model';
 import { CreateProductReq } from './requests/create-product.req';
 import { ProductsService } from './products.service';
+import { UpdateProductReq } from './requests/update-product.req';
+import { PatchProductReq } from './requests/patch-product.req';
 
 @Controller('/v1/products')
 export class ProductsController {
-
-  public constructor(private readonly productService: ProductsService) {
-  }
+  public constructor(private readonly productService: ProductsService) {}
 
   @Get()
   getProducts(): ProductModel[] {
-
-    return  this.productService.getAll();
+    return this.productService.getAll();
   }
 
   @Get('/:id')
-  getProductById(@Param('id') id: string): ProductModel {
+  getProductById(@Param('id', ParseUUIDPipe) id: string): ProductModel {
     return this.productService.getById(id);
   }
 
   @Post()
-  createProduct(@Body() req: CreateProductReq): ProductModel{
+  createProduct(@Body() req: CreateProductReq): ProductModel {
     return this.productService.create(req);
-
   }
+
+  @Put('/:id')
+  updateProduct(
+    @Param('id') id: string,
+    @Body() req: ProductModel,
+  ): UpdateProductReq {
+    return this.productService.update(id, req);
+  }
+
+  @Patch('/:id')
+  patchProduct(
+    @Param('id') id: string,
+    @Body() req: PatchProductReq,
+  ): ProductModel {
+    return this.productService.patch(id, req);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  deleteProduct(@Param('id') id: string) {
+    return this.productService.delete(id);
+  }
+
+  /**
+   * 2xx, 4xx, 5xx
+   * Todo:
+   * - Update api
+   * - Patch api
+   * - delete Api
+   */
 }
