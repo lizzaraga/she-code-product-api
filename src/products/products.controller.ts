@@ -38,8 +38,8 @@ export class ProductsController {
   @Put('/:id')
   updateProduct(
     @Param('id') id: string,
-    @Body() req: ProductModel,
-  ): UpdateProductReq {
+    @Body() req: UpdateProductReq,
+  ): ProductModel {
     return this.productService.update(id, req);
   }
 

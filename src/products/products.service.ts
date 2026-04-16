@@ -37,7 +37,7 @@ export class ProductsService {
   }
 
   patch(productId: string, req: PatchProductReq) {
-    return this.updateProduct(productId, req);
+    return this.patchProduct(productId, req);
   }
 
   delete(productId: string) {
@@ -54,12 +54,23 @@ export class ProductsService {
 
   private updateProduct(
     productId: string,
-    req: UpdateProductReq | PatchProductReq,
+    req: UpdateProductReq,
   ): ProductModel {
     const { productIndex, product } = this.getProduct(productId);
-    const newProduct = { ...product, ...req };
+    const newProduct = Object.assign(product, req);
     newProduct.updatedAt = new Date().toISOString();
     this.products[productIndex] = newProduct;
     return newProduct;
   }
+
+  private patchProduct(productId: string, req: PatchProductReq): ProductModel{
+    const {product } = this.getProduct(productId);
+    product.category = req.category ?? product.category;
+    product.name = req.name ?? product.name;
+    product.description = req.description ?? product.description;
+    product.price = req.price ?? product.price;
+    product.updatedAt = new Date().toISOString();
+    return product;
+  }
 }
+

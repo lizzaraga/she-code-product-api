@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsPositive, IsString, Length, Max, Min } from 'class-validator';
+import { IsPositive, IsString, Length, Max } from 'class-validator';
 
 export class CreateProductReq {
   @ApiProperty()
