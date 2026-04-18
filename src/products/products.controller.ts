@@ -21,33 +21,35 @@ export class ProductsController {
   public constructor(private readonly productService: ProductsService) {}
 
   @Get()
-  getProducts(): ProductModel[] {
-    return this.productService.getAll();
+  async getProducts(): Promise<ProductModel[]> {
+    return await this.productService.getAll();
   }
 
   @Get('/:id')
-  getProductById(@Param('id', ParseUUIDPipe) id: string): ProductModel {
+  async getProductById(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<ProductModel> {
     return this.productService.getById(id);
   }
 
   @Post()
-  createProduct(@Body() req: CreateProductReq): ProductModel {
+  async createProduct(@Body() req: CreateProductReq): Promise<ProductModel> {
     return this.productService.create(req);
   }
 
   @Put('/:id')
-  updateProduct(
+  async updateProduct(
     @Param('id') id: string,
     @Body() req: UpdateProductReq,
-  ): ProductModel {
+  ): Promise<ProductModel> {
     return this.productService.update(id, req);
   }
 
   @Patch('/:id')
-  patchProduct(
+  async patchProduct(
     @Param('id') id: string,
     @Body() req: PatchProductReq,
-  ): ProductModel {
+  ): Promise<ProductModel> {
     return this.productService.patch(id, req);
   }
 
